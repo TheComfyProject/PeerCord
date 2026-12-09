@@ -35,7 +35,7 @@ Open the [live demo](https://thecomfyproject.github.io/PeerCord/), create a serv
 
 ### Option 2: Download and run locally
 
-Download `PeerCord-v1.0-public.zip` from the [latest release](https://github.com/TheComfyProject/PeerCord/releases/latest), unzip it, and open `PeerCord.html` in a modern browser. An internet connection is still required to connect to other participants.
+Download `PeerCord.html` from the [latest release](https://github.com/TheComfyProject/PeerCord/releases/latest) and open it in a modern browser. An internet connection is still required to connect to other participants.
 
 ## 🔒 How It Works and Privacy
 
