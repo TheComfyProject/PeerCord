@@ -7,7 +7,7 @@
 Create a room, share a 6-character code, and chat — text channels,
 voice lounge, reactions, and file sharing. No account, no chat server.
 
-[![Version](https://img.shields.io/badge/version-v1.0--public-blue)](https://github.com/TheComfyProject/PeerCord/releases/tag/v1.0-public)
+[![Version](https://img.shields.io/badge/version-v1.0--public-blue)](https://github.com/TheComfyProject/PeerCord/releases/tag/v1.1)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Live Demo](https://img.shields.io/badge/demo-GitHub%20Pages-orange)](https://thecomfyproject.github.io/PeerCord/)
 
