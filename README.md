@@ -11,7 +11,7 @@ voice lounge, reactions, and file sharing. No account, no chat server.
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Live Demo](https://img.shields.io/badge/demo-GitHub%20Pages-orange)](https://thecomfyproject.github.io/PeerCord/)
 
-### [Try it online](https://thecomfyproject.github.io/PeerCord/) &nbsp;·&nbsp; [Download the release](https://github.com/TheComfyProject/PeerCord/releases/latest)
+### [TRY IT ONLINE](https://thecomfyproject.github.io/PeerCord/) &nbsp;·&nbsp; [DOWNLOAD THE RELEASE](https://github.com/TheComfyProject/PeerCord/releases/latest)
 
 ![PeerCord](docs/screenshots/peercord.png)
 
