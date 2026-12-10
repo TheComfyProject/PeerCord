@@ -2,6 +2,8 @@
 
 # PeerCord
 
+**English** · [日本語](README.ja.md)
+
 **Peer-to-peer group chat in a single HTML file.**
 
 Create a room, share a 6-character code, and chat: text channels,
