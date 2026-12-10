@@ -3378,5 +3378,70 @@
       catch(e){fallbackCopyText(url);}
     });
   </script>
+
+<!-- comfy-update-check -->
+<script>
+(function () {
+  var CURRENT_VERSION = "1.1";
+  var REPO = "PeerCord";
+  var FALLBACK_URL = "https://github.com/TheComfyProject/" + REPO + "/releases/latest";
+  function showBanner(text, url, subtle) {
+    if (document.getElementById("comfy-update-banner")) return;
+    var bar = document.createElement("div");
+    bar.id = "comfy-update-banner";
+    bar.setAttribute("role", "status");
+    bar.style.cssText = "position:fixed;left:16px;bottom:16px;z-index:2147483647;display:flex;align-items:center;gap:10px;max-width:min(92vw,420px);padding:" + (subtle ? "7px 10px" : "11px 14px") + ";border-radius:10px;background:" + (subtle ? "rgba(24,24,27,.82)" : "#18181b") + ";color:" + (subtle ? "#d4d4d8" : "#fafafa") + ";border:1px solid rgba(255,255,255,.18);box-shadow:0 8px 28px rgba(0,0,0,.35);font:500 " + (subtle ? "12px" : "13px") + "/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;";
+    var msg = document.createElement("span");
+    msg.textContent = text;
+    bar.appendChild(msg);
+    if (url) {
+      var link = document.createElement("a");
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "リリースを見る";
+      link.style.cssText = "color:#f5c451;font-weight:700;text-decoration:none;white-space:nowrap;";
+      bar.appendChild(link);
+    }
+    var close = document.createElement("button");
+    close.type = "button";
+    close.textContent = "\u00d7";
+    close.setAttribute("aria-label", "閉じる");
+    close.style.cssText = "appearance:none;border:0;background:transparent;color:inherit;font-size:16px;line-height:1;cursor:pointer;padding:2px 4px;opacity:.75;";
+    close.addEventListener("click", function () { bar.remove(); });
+    bar.appendChild(close);
+    document.body.appendChild(bar);
+  }
+  function check() {
+    var controller = ("AbortController" in window) ? new AbortController() : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, 5000) : null;
+    var opts = { cache: "no-store" };
+    if (controller) opts.signal = controller.signal;
+    fetch("https://raw.githubusercontent.com/TheComfyProject/" + REPO + "/main/version.json?t=" + Date.now(), opts)
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        if (timer) clearTimeout(timer);
+        if (!data || typeof data.version !== "string" || !data.version) throw new Error("invalid version.json");
+        if (data.version !== CURRENT_VERSION) {
+          var url = (typeof data.url === "string" && data.url.indexOf("https://github.com/TheComfyProject/") === 0) ? data.url : FALLBACK_URL;
+          var label = /^[0-9]/.test(data.version) ? "v" + data.version : data.version;
+          showBanner("アップデートがあります（" + label + "）", url, false);
+        }
+      })
+      .catch(function () {
+        if (timer) clearTimeout(timer);
+        showBanner("アップデートを確認できません", null, true);
+      });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { setTimeout(check, 800); });
+  } else {
+    setTimeout(check, 800);
+  }
+})();
+</script>
 </body>
 </html>
