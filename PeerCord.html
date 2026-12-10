@@ -3504,7 +3504,7 @@
     var bar = document.createElement("div");
     bar.id = "comfy-update-banner";
     bar.setAttribute("role", "status");
-    bar.style.cssText = "position:fixed;left:16px;bottom:16px;z-index:2147483647;display:flex;align-items:center;gap:10px;max-width:min(92vw,420px);padding:" + (subtle ? "7px 10px" : "11px 14px") + ";border-radius:10px;background:" + (subtle ? "rgba(24,24,27,.82)" : "#18181b") + ";color:" + (subtle ? "#d4d4d8" : "#fafafa") + ";border:1px solid rgba(255,255,255,.18);box-shadow:0 8px 28px rgba(0,0,0,.35);font:500 " + (subtle ? "12px" : "13px") + "/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;";
+    bar.style.cssText = "position:fixed;left:16px;bottom:16px;z-index:2147483647;display:flex;align-items:center;gap:10px;max-width:min(92vw,420px);padding:" + (subtle ? "7px 10px" : "11px 14px") + ";border-radius:8px;background:" + (subtle ? "rgba(43,45,49,.95)" : "#2b2d31") + ";color:" + (subtle ? "#b5bac1" : "#f2f3f5") + ";border:1px solid #1e1f22;box-shadow:0 8px 16px rgba(0,0,0,.24);font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-weight:500;font-size:" + (subtle ? "12px" : "13px") + ";line-height:1.45;";
     var msg = document.createElement("span");
     msg.textContent = text;
     bar.appendChild(msg);
@@ -3513,14 +3513,14 @@
       link.href = url;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
-      link.textContent = "リリースを見る";
-      link.style.cssText = "color:#f5c451;font-weight:700;text-decoration:none;white-space:nowrap;";
+      link.textContent = "View release";
+      link.style.cssText = "color:#00a8fc;font-weight:600;text-decoration:none;white-space:nowrap;";
       bar.appendChild(link);
     }
     var close = document.createElement("button");
     close.type = "button";
     close.textContent = "\u00d7";
-    close.setAttribute("aria-label", "閉じる");
+    close.setAttribute("aria-label", "Dismiss");
     close.style.cssText = "appearance:none;border:0;background:transparent;color:inherit;font-size:16px;line-height:1;cursor:pointer;padding:2px 4px;opacity:.75;";
     close.addEventListener("click", function () { bar.remove(); });
     bar.appendChild(close);
@@ -3542,12 +3542,12 @@
         if (data.version !== CURRENT_VERSION) {
           var url = (typeof data.url === "string" && data.url.indexOf("https://github.com/TheComfyProject/") === 0) ? data.url : FALLBACK_URL;
           var label = /^[0-9]/.test(data.version) ? "v" + data.version : data.version;
-          showBanner("アップデートがあります（" + label + "）", url, false);
+          showBanner("Update available (" + label + ")", url, false);
         }
       })
       .catch(function () {
         if (timer) clearTimeout(timer);
-        showBanner("アップデートを確認できません", null, true);
+        showBanner("Could not check for updates", null, true);
       });
   }
   if (document.readyState === "loading") {
