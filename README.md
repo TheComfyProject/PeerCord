@@ -49,6 +49,10 @@ Room passwords are never sent in plain text: joining uses a challenge-response c
 
 Chat history and profiles are stored only on your device. A room password is stored only if you choose to remember it. Only share your room code and password with people you trust.
 
+## Updates
+
+On startup, the app checks `version.json` in this repository. If a newer version is available, a notice appears with a link to the release. When offline or the check fails, it shows that updates could not be checked. The app itself keeps working either way. Only the version file is fetched: no user data is sent.
+
 ## Known Limitations
 
 - The room host must stay online; there is no host migration, and messages are not delivered while you are offline
