@@ -9,7 +9,7 @@
 部屋を作り、6文字のコードを共有してチャット。テキストチャンネル、
 ボイスラウンジ、リアクション、ファイル共有。アカウント不要、チャットサーバー不要。
 
-[![Version](https://img.shields.io/badge/version-v1.1-blue)](https://github.com/TheComfyProject/PeerCord/releases/tag/v1.1)
+[![Version](https://img.shields.io/badge/version-v1.2-blue)](https://github.com/TheComfyProject/PeerCord/releases/tag/v1.2)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Live Demo](https://img.shields.io/badge/demo-GitHub%20Pages-orange)](https://thecomfyproject.github.io/PeerCord/)
 
@@ -30,6 +30,12 @@
 - **モデレーション**: ホストがチャンネルを管理し、メンバーをキックして同じIDでの再参加をブロックできます
 - **プロフィール**: 表示名、アバターの色、カスタムアバター画像。再接続してもIDは保持されます
 - **ローカル履歴**: チャット履歴はあなたのデバイスにだけ保存されます（IndexedDB）
+
+## v1.2の更新内容
+
+- **参加処理の安全性:** 認証が完了するまで、相手から届いたデータを受け付けません。
+- **履歴の修正:** 削除したチャンネルが復活せず、オフライン履歴が正しく表示され、タブを閉じて開き直しても直近の履歴が消えません。
+- **プロフィールの修正:** アバターの色が保持され、記憶した部屋パスワードが別の部屋に誤って使われません。
 
 ## 始め方
 
