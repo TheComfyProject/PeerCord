@@ -9,7 +9,7 @@
 Create a room, share a 6-character code, and chat: text channels,
 voice lounge, reactions, and file sharing. No account, no chat server.
 
-[![Version](https://img.shields.io/badge/version-v1.5-blue)](https://github.com/TheComfyProject/PeerCord/releases/tag/v1.5)
+[![Version](https://img.shields.io/badge/version-v1.6-blue)](https://github.com/TheComfyProject/PeerCord/releases/tag/v1.6)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Live Demo](https://img.shields.io/badge/demo-GitHub%20Pages-orange)](https://thecomfyproject.github.io/PeerCord/)
 
@@ -31,7 +31,7 @@ voice lounge, reactions, and file sharing. No account, no chat server.
 - **Profiles**: display name, avatar color, and custom avatar image, with a persistent identity across reconnects
 - **Local history**: chat history is stored only on your device (IndexedDB)
 
-## What is new in v1.5
+## What is new in v1.6
 
 - **Safer joining:** data from a peer is gated until authentication completes.
 - **History fixes:** deleted channels no longer come back, offline history renders correctly, and closing and reopening a tab no longer loses recent history.
