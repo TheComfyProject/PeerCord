@@ -9,7 +9,7 @@
 Create a room, share a 6-character code, and chat: text channels,
 voice lounge, reactions, and file sharing. No account, no chat server.
 
-[![Version](https://img.shields.io/badge/version-v1.6-blue)](https://github.com/TheComfyProject/PeerCord/releases/tag/v1.6)
+[![Version](https://img.shields.io/badge/version-v1.7-blue)](https://github.com/TheComfyProject/PeerCord/releases/tag/v1.7)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Live Demo](https://img.shields.io/badge/demo-GitHub%20Pages-orange)](https://thecomfyproject.github.io/PeerCord/)
 
@@ -31,11 +31,14 @@ voice lounge, reactions, and file sharing. No account, no chat server.
 - **Profiles**: display name, avatar color, and custom avatar image, with a persistent identity across reconnects
 - **Local history**: chat history is stored only on your device (IndexedDB)
 
-## What is new in v1.6
+## What is new in v1.7
 
-- **Safer joining:** data from a peer is gated until authentication completes.
-- **History fixes:** deleted channels no longer come back, offline history renders correctly, and closing and reopening a tab no longer loses recent history.
-- **Profile fixes:** avatar colors are preserved, and remembered room passwords are no longer applied to the wrong room.
+- **Authentication hardening:** a WELCOME is only accepted after the verified host handshake, member IDs must be derived from their identity fingerprint (the host's ID cannot be claimed), duplicate/out-of-phase join messages are rejected, and ban checks happen only after proof of key ownership.
+- **Reconnect that actually reconnects:** heartbeat ping/pong, a signaling watchdog, exponential-backoff auto-reconnect for guests, and a Reconnect button that force-restarts a stuck session instead of doing nothing. If the host closes the room, guests are told instead of retrying forever.
+- **History sync fixes:** partial history re-sends no longer reset progress and loop forever, history requests are rate- and byte-capped against amplification, and history/avatar traffic has its own rate-limit bucket so large syncs are not dropped.
+- **Attachment fix:** attachments are no longer stored twice in a message, which previously pushed large files past the payload cap and made them unsendable.
+- **Password prompts:** joining with a wrong, missing, or changed room password now prompts for re-entry instead of failing; the host fingerprint pin only updates after a successful join.
+- **Cleanup fixes:** no ghost members when a host reopens a room, leaving/deleting a room clears its password, pin, bans, and view state, avatar removal propagates, deleted channels cannot be resurrected by history sync, and dropped broadcasts trigger a resync instead of permanent gaps.
 
 ## Getting Started
 
